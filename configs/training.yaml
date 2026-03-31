@@ -1,0 +1,64 @@
+common:
+  max_length: 1024
+  epochs: 3
+  early_stopping_patience: 2
+  # Val PP is computed via a custom callback every eval_steps
+  eval_steps: 200
+  logging_steps: 50
+  save_steps: 200
+  effective_batch_size: 32
+  # Number of val samples used for PP computation during training (speed)
+  val_pp_subsample: 500
+
+lora:
+  r: 8
+  lora_alpha: 32
+  target_modules:
+    - q_proj
+    - v_proj
+    - k_proj
+    - o_proj
+  lora_dropout: 0.05
+  bias: none
+  learning_rate: 2.0e-4
+  optimizer: adamw_torch
+  dtype: bfloat16
+  per_device_batch_size: 4
+  # gradient_accumulation_steps = effective_batch_size / per_device_batch_size
+  warmup_ratio: 0.03
+
+qlora:
+  r: 8
+  lora_alpha: 32
+  target_modules:
+    - q_proj
+    - v_proj
+    - k_proj
+    - o_proj
+  lora_dropout: 0.05
+  bias: none
+  learning_rate: 2.0e-4
+  optimizer: paged_adamw_8bit
+  load_in_4bit: true
+  bnb_4bit_quant_type: nf4
+  bnb_4bit_compute_dtype: bfloat16
+  bnb_4bit_use_double_quant: true
+  per_device_batch_size: 4
+  warmup_ratio: 0.03
+
+oft:
+  # OFT uses oft_block_size (not r). Must divide the hidden dim of target modules.
+  # For 4096-dim models: 32 works. For 2048-dim models: 16 works.
+  oft_block_size: 16
+  target_modules:
+    - q_proj
+    - v_proj
+    - k_proj
+    - o_proj
+  module_dropout: 0.0
+  coft: false
+  learning_rate: 1.0e-4
+  optimizer: adamw_torch
+  dtype: bfloat16
+  per_device_batch_size: 4
+  warmup_ratio: 0.03

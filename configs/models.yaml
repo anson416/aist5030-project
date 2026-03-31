@@ -1,0 +1,19 @@
+models:
+  - name: qwen25_coder_3b
+    hf_id: Qwen/Qwen2.5-Coder-3B-Instruct
+
+  - name: llama31_8b
+    hf_id: meta-llama/Llama-3.1-8B-Instruct
+
+  - name: granite33_2b
+    hf_id: ibm-granite/granite-3.3-2b-instruct
+
+  - name: gemma3_4b
+    hf_id: google/gemma-3-4b-it
+
+gpt:
+  model_name: gpt-5.4
+  base_url: https://api.chatanywhere.tech/v1
+  api_key_env: CHATANYWHERE_API_KEY
+  temperature: 0
+  max_tokens: 1024
